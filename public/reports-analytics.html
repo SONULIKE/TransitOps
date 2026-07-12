@@ -1,0 +1,1019 @@
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitOps | Smart Transport Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+      /* Custom scrollbar for a polished look */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      /* Subtly animated progress bar fill */
+      @keyframes progress-fill {
+        from {
+          width: 0;
+        }
+      }
+      .animate-progress {
+        animation: progress-fill 1s ease-out forwards;
+      }
+      /* Fade in animation for content */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+      }
+      .delay-100 {
+        animation-delay: 100ms;
+      }
+      .delay-200 {
+        animation-delay: 200ms;
+      }
+      .delay-300 {
+        animation-delay: 300ms;
+      }
+    </style>
+    <style>
+      @keyframes grow-y {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+      .animate-grow-y {
+        transform-origin: bottom;
+        animation: grow-y 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#0B0B0D] text-neutral-300 font-sans antialiased flex h-screen overflow-hidden selection:bg-[#F59E0B]/30 selection:text-white"
+  >
+    <!-- Sidebar -->
+    <aside
+      class="w-64 flex-shrink-0 border-r border-white/[0.06] bg-[#111113] hidden lg:flex flex-col z-20"
+    >
+      <!-- Logo -->
+      <div
+        class="h-16 flex flex-col justify-center px-6 border-b border-white/[0.06]"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-6 h-6 rounded bg-[#F59E0B] flex items-center justify-center text-[#111113]"
+          >
+            <iconify-icon
+              icon="solar:routing-2-linear"
+              width="16"
+              stroke-width="2"
+            ></iconify-icon>
+          </div>
+          <h1 class="text-lg font-semibold tracking-tight text-white">
+            TransitOps
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mb-2 uppercase tracking-wider"
+        >
+          Overview
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:widget-5-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors text-neutral-400 hover:text-white hover:bg-white/5"
+        >
+          <iconify-icon
+            icon="solar:bus-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fleet</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:user-id-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Drivers</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:map-arrow-up-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Trips</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          Operations
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:wrench-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Maintenance</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:gas-station-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fuel &amp; Expenses</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors bg-[#F59E0B]/10 text-[#F59E0B]"
+        >
+          <iconify-icon
+            icon="solar:chart-square-bold"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Analytics</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          System
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:settings-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <!-- User Profile Bottom -->
+      <div class="p-4 border-t border-white/[0.06]">
+        <div
+          class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <div
+            class="w-9 h-9 rounded-full bg-white/10 border border-white/[0.06] flex items-center justify-center text-white text-sm font-medium"
+          >
+            AS
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Ayush Sharma</p>
+            <p class="text-xs text-neutral-500 truncate">Dispatcher</p>
+          </div>
+          <iconify-icon
+            icon="solar:logout-2-linear"
+            width="18"
+            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
+          ></iconify-icon>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]">
+      <!-- Header -->
+      <header
+        class="h-16 flex-shrink-0 sticky top-0 z-10 backdrop-blur-md bg-[#0B0B0D]/80 border-b border-white/[0.06] px-8 flex items-center justify-between"
+      >
+        <!-- Left: Search -->
+        <div class="flex-1 flex items-center">
+          <div class="relative w-full max-w-md hidden md:block">
+            <iconify-icon
+              icon="solar:magnifer-linear"
+              width="18"
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
+            ></iconify-icon>
+            <input
+              type="text"
+              placeholder="Search trips, vehicles, or drivers..."
+              class="w-full bg-white/5 border border-white/[0.06] rounded-xl py-1.5 pl-10 pr-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+            />
+          </div>
+          <button class="md:hidden text-neutral-400 hover:text-white">
+            <iconify-icon
+              icon="solar:hamburger-menu-linear"
+              width="24"
+            ></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Center: Time -->
+        <div
+          class="flex-1 flex justify-center hidden sm:flex text-sm font-medium text-neutral-400 gap-4"
+        >
+          <span id="current-date">Jul 12, 2026</span>
+          <span class="w-px h-4 bg-white/10 mt-0.5"></span>
+          <span id="current-time" class="text-white w-20 text-center"
+            >11:26 AM</span
+          >
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="flex-1 flex items-center justify-end gap-4">
+          <button
+            class="relative p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+          >
+            <iconify-icon icon="solar:bell-linear" width="20"></iconify-icon>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F59E0B] rounded-full border border-[#0B0B0D]"
+            ></span>
+          </button>
+          <button
+            class="p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors hidden sm:block"
+          >
+            <iconify-icon icon="solar:moon-linear" width="20"></iconify-icon>
+          </button>
+          <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3B82F6] to-[#F59E0B] p-[1px]"
+            >
+              <div
+                class="w-full h-full rounded-full bg-[#111113] border border-white/[0.06] flex items-center justify-center text-xs font-medium text-white"
+              >
+                AS
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Scrollable Area -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <div class="max-w-[1600px] mx-auto space-y-8 pb-12">
+          <!-- Greeting -->
+
+          <!-- KPIs -->
+
+          <!-- Fleet Status & Cost Split -->
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in delay-100 mb-8"
+          >
+            <div>
+              <h2
+                class="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
+              >
+                Reports &amp; Analytics
+              </h2>
+              <p class="text-sm text-neutral-400 mt-1">
+                Monitor fleet performance, operational efficiency and business
+                insights.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recent Trips Table Section -->
+
+          <!-- Two Column Lower Section -->
+
+          <!-- Footer -->
+          <div class="flex flex-col gap-8 w-full mb-8">
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in delay-100"
+            >
+              <div
+                class="bg-[#17181C] border-l-4 border-l-[#3B82F6] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-full bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6]"
+                  >
+                    <iconify-icon
+                      icon="solar:gas-station-linear"
+                      width="18"
+                    ></iconify-icon>
+                  </div>
+                  <span
+                    class="text-xs font-semibold text-neutral-400 uppercase tracking-wider"
+                  >
+                    Fuel Efficiency
+                  </span>
+                </div>
+                <div
+                  class="text-3xl font-semibold tracking-tight text-white mb-1"
+                >
+                  8.4
+                  <span class="text-base text-neutral-500 font-medium ml-1">
+                    km/L
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-500">Distance per litre</p>
+              </div>
+              <div
+                class="bg-[#17181C] border-l-4 border-l-[#22C55E] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-full bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E]"
+                  >
+                    <iconify-icon
+                      icon="solar:bus-linear"
+                      width="18"
+                    ></iconify-icon>
+                  </div>
+                  <span
+                    class="text-xs font-semibold text-neutral-400 uppercase tracking-wider"
+                  >
+                    Fleet Util.
+                  </span>
+                </div>
+                <div
+                  class="text-3xl font-semibold tracking-tight text-white mb-1"
+                >
+                  81
+                  <span class="text-base text-neutral-500 font-medium ml-1">
+                    %
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-500">Active fleet usage</p>
+              </div>
+              <div
+                class="bg-[#17181C] border-l-4 border-l-[#F59E0B] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-full bg-[#F59E0B]/10 flex items-center justify-center text-[#F59E0B]"
+                  >
+                    <iconify-icon
+                      icon="solar:wallet-linear"
+                      width="18"
+                    ></iconify-icon>
+                  </div>
+                  <span
+                    class="text-xs font-semibold text-neutral-400 uppercase tracking-wider"
+                  >
+                    Op. Cost
+                  </span>
+                </div>
+                <div
+                  class="text-3xl font-semibold tracking-tight text-white mb-1"
+                >
+                  ₹34,070
+                </div>
+                <p class="text-xs text-neutral-500">Fuel + Maint. + Other</p>
+              </div>
+              <div
+                class="bg-[#17181C] border-l-4 border-l-[#22C55E] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
+              >
+                <div class="flex items-center gap-3 mb-2">
+                  <div
+                    class="w-8 h-8 rounded-full bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E]"
+                  >
+                    <iconify-icon
+                      icon="solar:chart-square-linear"
+                      width="18"
+                    ></iconify-icon>
+                  </div>
+                  <span
+                    class="text-xs font-semibold text-neutral-400 uppercase tracking-wider"
+                  >
+                    Vehicle ROI
+                  </span>
+                </div>
+                <div
+                  class="text-3xl font-semibold tracking-tight text-white mb-1"
+                >
+                  14.2
+                  <span class="text-base text-neutral-500 font-medium ml-1">
+                    %
+                  </span>
+                </div>
+                <p class="text-xs text-neutral-500">Return on investment</p>
+              </div>
+            </div>
+            <div
+              class="text-xs text-neutral-500 font-medium flex flex-wrap items-center gap-2 animate-fade-in delay-100"
+            >
+              <iconify-icon
+                icon="solar:info-circle-linear"
+                width="14"
+              ></iconify-icon>
+              ROI Formula: ROI = (Revenue − (Fuel + Maintenance + Other
+              Expenses)) ÷ Acquisition Cost
+            </div>
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in delay-200"
+            >
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col"
+              >
+                <div class="flex items-center justify-between mb-8">
+                  <h3 class="text-sm font-semibold tracking-tight text-white">
+                    Monthly Revenue
+                  </h3>
+                </div>
+                <div
+                  class="flex-1 flex items-end justify-between gap-2 h-48 pb-2 border-b border-white/[0.06] relative"
+                >
+                  <div
+                    class="absolute inset-x-0 bottom-12 border-b border-white/[0.03] w-full"
+                  ></div>
+                  <div
+                    class="absolute inset-x-0 bottom-24 border-b border-white/[0.03] w-full"
+                  ></div>
+                  <div
+                    class="absolute inset-x-0 bottom-36 border-b border-white/[0.03] w-full"
+                  ></div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹42K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 68%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Jan
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹48K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 78%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Feb
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹45K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 73%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Mar
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹56K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 91%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Apr
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹52K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 85%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      May
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹61K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 100%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Jun
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col items-center gap-2 w-full z-10 group cursor-default"
+                  >
+                    <div
+                      class="text-[10px] font-medium text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      ₹58K
+                    </div>
+                    <div
+                      class="w-full max-w-[36px] bg-[#3B82F6] rounded-t-sm hover:bg-[#60A5FA] transition-colors animate-grow-y delay-100"
+                      style="height: 95%"
+                    ></div>
+                    <div
+                      class="text-xs text-neutral-500 group-hover:text-neutral-300 transition-colors"
+                    >
+                      Jul
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col"
+              >
+                <div class="flex items-center justify-between mb-8">
+                  <h3 class="text-sm font-semibold tracking-tight text-white">
+                    Top Costliest Vehicles
+                  </h3>
+                </div>
+                <div class="flex flex-col gap-6 flex-1 justify-center">
+                  <div class="">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm font-medium text-white">
+                        TRUCK-11
+                      </span>
+                      <span class="text-sm font-medium text-white">
+                        ₹18,000
+                      </span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-white/5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-[#EF4444] rounded-full animate-progress delay-200"
+                        style="width: 100%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm font-medium text-white">
+                        MINI-03
+                      </span>
+                      <span class="text-sm font-medium text-white">₹6,200</span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-white/5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-[#F59E0B] rounded-full animate-progress delay-200"
+                        style="width: 45%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-sm font-medium text-white">VAN-05</span>
+                      <span class="text-sm font-medium text-white">₹3,150</span>
+                    </div>
+                    <div
+                      class="w-full h-2 bg-white/5 rounded-full overflow-hidden"
+                    >
+                      <div
+                        class="h-full bg-[#3B82F6] rounded-full animate-progress delay-200"
+                        style="width: 25%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="grid grid-cols-1 sm:grid-cols-3 gap-6 animate-fade-in delay-300"
+            >
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between hover:bg-white/[0.02] transition-colors shadow-sm"
+              >
+                <div>
+                  <p
+                    class="text-xs text-neutral-500 font-semibold uppercase tracking-wider mb-1"
+                  >
+                    Most Efficient
+                  </p>
+                  <p class="text-sm font-medium text-white">VAN-05</p>
+                </div>
+                <div class="text-right">
+                  <p
+                    class="text-xl font-semibold text-[#3B82F6] tracking-tight"
+                  >
+                    8.9
+                  </p>
+                  <p class="text-xs text-neutral-500">km/L</p>
+                </div>
+              </div>
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between hover:bg-white/[0.02] transition-colors shadow-sm"
+              >
+                <div>
+                  <p
+                    class="text-xs text-neutral-500 font-semibold uppercase tracking-wider mb-1"
+                  >
+                    Highest Rev. Route
+                  </p>
+                  <p class="text-sm font-medium text-white">Ahmedabad Hub</p>
+                </div>
+                <div class="text-right">
+                  <p
+                    class="text-xl font-semibold text-[#22C55E] tracking-tight"
+                  >
+                    ₹82,000
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-between hover:bg-white/[0.02] transition-colors shadow-sm"
+              >
+                <div>
+                  <p
+                    class="text-xs text-neutral-500 font-semibold uppercase tracking-wider mb-1"
+                  >
+                    Most Active Driver
+                  </p>
+                  <p class="text-sm font-medium text-white">Alex</p>
+                </div>
+                <div class="text-right">
+                  <p
+                    class="text-xl font-semibold text-[#F59E0B] tracking-tight"
+                  >
+                    42
+                  </p>
+                  <p class="text-xs text-neutral-500">Trips</p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in delay-300"
+            >
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col"
+              >
+                <h3
+                  class="text-sm font-semibold tracking-tight text-white mb-6 flex items-center gap-2"
+                >
+                  <iconify-icon
+                    icon="solar:lightbulb-bolt-linear"
+                    class="text-[#F59E0B]"
+                  ></iconify-icon>
+                  Business Insights
+                </h3>
+                <ul class="space-y-4">
+                  <li class="flex items-start gap-3">
+                    <div
+                      class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                    >
+                      <iconify-icon
+                        icon="solar:graph-up-linear"
+                        width="12"
+                        class="text-[#22C55E]"
+                      ></iconify-icon>
+                    </div>
+                    <span class="text-sm text-neutral-300 leading-snug">
+                      Fleet utilization above
+                      <span class="font-medium text-white">80%</span>
+                      .
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div
+                      class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                    >
+                      <iconify-icon
+                        icon="solar:gas-station-linear"
+                        width="12"
+                        class="text-[#3B82F6]"
+                      ></iconify-icon>
+                    </div>
+                    <span class="text-sm text-neutral-300 leading-snug">
+                      Fuel efficiency increased
+                      <span class="font-medium text-white">6%</span>
+                      this month.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div
+                      class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                    >
+                      <iconify-icon
+                        icon="solar:wrench-linear"
+                        width="12"
+                        class="text-[#22C55E]"
+                      ></iconify-icon>
+                    </div>
+                    <span class="text-sm text-neutral-300 leading-snug">
+                      Maintenance cost decreased by
+                      <span class="font-medium text-white">12%</span>
+                      .
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div
+                      class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                    >
+                      <iconify-icon
+                        icon="solar:danger-triangle-linear"
+                        width="12"
+                        class="text-[#EF4444]"
+                      ></iconify-icon>
+                    </div>
+                    <span class="text-sm text-neutral-300 leading-snug">
+                      <span class="font-medium text-white">TRUCK-11</span>
+                      generated the highest operational expense.
+                    </span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <div
+                      class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                    >
+                      <iconify-icon
+                        icon="solar:leaf-linear"
+                        width="12"
+                        class="text-[#3B82F6]"
+                      ></iconify-icon>
+                    </div>
+                    <span class="text-sm text-neutral-300 leading-snug">
+                      <span class="font-medium text-white">VAN-05</span>
+                      has the best fuel economy.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="bg-gradient-to-br from-[#17181C] to-[#0B0B0D] border border-[#F59E0B]/10 rounded-2xl p-6 shadow-sm flex flex-col relative overflow-hidden"
+              >
+                <div
+                  class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none"
+                >
+                  <iconify-icon
+                    icon="solar:calculator-minimalistic-bold"
+                    width="160"
+                  ></iconify-icon>
+                </div>
+                <h3
+                  class="text-sm font-semibold tracking-tight text-white mb-6 flex items-center gap-2 relative z-10"
+                >
+                  <iconify-icon
+                    icon="solar:checklist-minimalistic-linear"
+                    class="text-[#F59E0B]"
+                  ></iconify-icon>
+                  Business Rules &amp; Metrics
+                </h3>
+                <div class="flex flex-col gap-4 relative z-10">
+                  <div
+                    class="flex items-center gap-3 bg-white/[0.02] border border-white/[0.04] rounded-xl p-3"
+                  >
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#3B82F6]/10 flex items-center justify-center text-[#3B82F6] shrink-0 border border-[#3B82F6]/20"
+                    >
+                      <iconify-icon
+                        icon="solar:gas-station-linear"
+                        width="16"
+                      ></iconify-icon>
+                    </div>
+                    <div
+                      class="flex-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
+                    >
+                      <span class="font-medium text-white">
+                        Fuel Efficiency
+                      </span>
+                      <iconify-icon
+                        icon="solar:equal-linear"
+                        class="text-neutral-500"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Distance</span>
+                      <iconify-icon
+                        icon="solar:slash-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Fuel Consumed</span>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 bg-white/[0.02] border border-white/[0.04] rounded-xl p-3"
+                  >
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E] shrink-0 border border-[#22C55E]/20"
+                    >
+                      <iconify-icon
+                        icon="solar:bus-linear"
+                        width="16"
+                      ></iconify-icon>
+                    </div>
+                    <div
+                      class="flex-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
+                    >
+                      <span class="font-medium text-white">
+                        Fleet Utilization
+                      </span>
+                      <iconify-icon
+                        icon="solar:equal-linear"
+                        class="text-neutral-500"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Vehicles On Trip</span>
+                      <iconify-icon
+                        icon="solar:slash-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Total Vehicles</span>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 bg-white/[0.02] border border-white/[0.04] rounded-xl p-3"
+                  >
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#F59E0B]/10 flex items-center justify-center text-[#F59E0B] shrink-0 border border-[#F59E0B]/20"
+                    >
+                      <iconify-icon
+                        icon="solar:wallet-linear"
+                        width="16"
+                      ></iconify-icon>
+                    </div>
+                    <div
+                      class="flex-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
+                    >
+                      <span class="font-medium text-white">
+                        Operational Cost
+                      </span>
+                      <iconify-icon
+                        icon="solar:equal-linear"
+                        class="text-neutral-500"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Fuel</span>
+                      <iconify-icon
+                        icon="solar:add-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Maintenance</span>
+                      <iconify-icon
+                        icon="solar:add-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Other</span>
+                    </div>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 bg-white/[0.02] border border-white/[0.04] rounded-xl p-3"
+                  >
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E] shrink-0 border border-[#22C55E]/20"
+                    >
+                      <iconify-icon
+                        icon="solar:chart-square-linear"
+                        width="16"
+                      ></iconify-icon>
+                    </div>
+                    <div
+                      class="flex-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs"
+                    >
+                      <span class="font-medium text-white">Vehicle ROI</span>
+                      <iconify-icon
+                        icon="solar:equal-linear"
+                        class="text-neutral-500"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">(Revenue</span>
+                      <iconify-icon
+                        icon="solar:minus-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Op. Cost)</span>
+                      <iconify-icon
+                        icon="solar:slash-circle-linear"
+                        class="text-neutral-500 text-[10px]"
+                      ></iconify-icon>
+                      <span class="text-neutral-400">Acq. Cost</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer
+            class="mt-8 border-t border-white/[0.06] pt-6 pb-2 text-center sm:text-left animate-fade-in delay-300"
+          >
+            <p class="text-xs text-neutral-600 font-medium">
+              TransitOps © 2026. Enterprise Edition.
+            </p>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Live Clock Functionality
+        const timeElement = document.getElementById("current-time");
+        const dateElement = document.getElementById("current-date");
+
+        function updateTime() {
+          const now = new Date();
+
+          // Format Time (e.g., 09:41 AM)
+          let hours = now.getHours();
+          const minutes = now.getMinutes().toString().padStart(2, "0");
+          const ampm = hours >= 12 ? "PM" : "AM";
+          hours = hours % 12;
+          hours = hours ? hours : 12; // the hour '0' should be '12'
+          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
+
+          // Format Date (e.g., Oct 24, 2026)
+          const options = { month: "short", day: "numeric", year: "numeric" };
+          dateElement.textContent = now.toLocaleDateString("en-US", options);
+        }
+
+        // Initial call and interval setup
+        updateTime();
+        setInterval(updateTime, 1000);
+      });
+    </script>
+
+    <!-- Modal: Complete Trip -->
+  </body>
+</html>
