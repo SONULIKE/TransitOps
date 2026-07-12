@@ -344,11 +344,12 @@
                     >
                       General Settings
                     </h3>
+                     
                     <p class="text-sm text-neutral-400 mt-1">
                       Configure operational preferences.
                     </p>
                   </div>
-                  <form class="space-y-4">
+                  <form id="settingsForm" class="space-y-4">
                     <div>
                       <label
                         class="block text-xs font-medium text-neutral-400 mb-1.5"
@@ -356,6 +357,7 @@
                         Depot Name
                       </label>
                       <input
+                        id="organizationName"
                         type="text"
                         value="Gandhinagar Depot GT4"
                         class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
@@ -381,7 +383,7 @@
                           Currency
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                         id="currency" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="inr" selected="">INR (₹)</option>
                           <option value="usd">USD ($)</option>
@@ -395,7 +397,7 @@
                           Distance Unit
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                           id="distanceUnit" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="km" selected="">Kilometers</option>
                           <option value="mi">Miles</option>
@@ -408,7 +410,7 @@
                           Weight Unit
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                           id="weightUnit" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="kg" selected="">Kilograms</option>
                           <option value="t">Tonnes</option>
@@ -421,7 +423,7 @@
                           Fuel Unit
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                          id="fuelUnit" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="l" selected="">Litres</option>
                           <option value="gal">Gallons</option>
@@ -434,7 +436,7 @@
                           Timezone
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                          id="timezone" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="asia/kolkata" selected="">
                             Asia/Kolkata
@@ -448,7 +450,7 @@
                           Language
                         </label>
                         <select
-                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                          id="language" class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
                         >
                           <option value="en" selected="">English</option>
                         </select>
@@ -456,13 +458,13 @@
                     </div>
                     <div class="pt-4 flex flex-col gap-3">
                       <button
-                        type="button"
+                        id="btnSaveSettings" type="button"
                         class="w-full px-5 py-2.5 bg-[#F59E0B] hover:bg-[#F59E0B]/90 text-[#111113] text-sm font-semibold rounded-xl transition-colors"
                       >
                         Save Changes
                       </button>
                       <button
-                        type="button"
+                        id="btnResetSettings" type="button"
                         class="w-full px-5 py-2.5 bg-transparent border border-white/[0.06] hover:bg-white/5 text-white text-sm font-semibold rounded-xl transition-colors"
                       >
                         Reset
@@ -501,7 +503,7 @@
                           <th class="px-4 py-4 text-center">Settings</th>
                         </tr>
                       </thead>
-                      <tbody class="divide-y divide-white/[0.06]">
+                      <tbody id="rolesTable" class="divide-y divide-white/[0.06]">
                         <tr class="hover:bg-white/[0.02] transition-colors">
                           <td class="px-6 py-4 font-medium text-white">
                             Fleet Manager
@@ -847,34 +849,9 @@
     </div>
 
     <!-- JavaScript -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        // Live Clock Functionality
-        const timeElement = document.getElementById("current-time");
-        const dateElement = document.getElementById("current-date");
-
-        function updateTime() {
-          const now = new Date();
-
-          // Format Time (e.g., 09:41 AM)
-          let hours = now.getHours();
-          const minutes = now.getMinutes().toString().padStart(2, "0");
-          const ampm = hours >= 12 ? "PM" : "AM";
-          hours = hours % 12;
-          hours = hours ? hours : 12; // the hour '0' should be '12'
-          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
-
-          // Format Date (e.g., Oct 24, 2026)
-          const options = { month: "short", day: "numeric", year: "numeric" };
-          dateElement.textContent = now.toLocaleDateString("en-US", options);
-        }
-
-        // Initial call and interval setup
-        updateTime();
-        setInterval(updateTime, 1000);
-      });
-    </script>
-
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/clock.js"></script>
+    <script src="/js/settings.js"></script>
     <!-- Modal: Complete Trip -->
   </body>
 </html>
