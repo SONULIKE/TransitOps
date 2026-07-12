@@ -335,6 +335,7 @@
                       Vehicle
                     </label>
                     <select
+                    id="vehicle"
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
                     >
                       <option value="" disabled="" selected="">
@@ -351,7 +352,7 @@
                       Service Type
                     </label>
                     <select
-                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                     id="serviceType" class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
                     >
                       <option value="" disabled="" selected="">
                         Select Service
@@ -373,7 +374,7 @@
                     Service Description
                   </label>
                   <textarea
-                    rows="2"
+                   id="description" rows="2" rows="2"
                     placeholder="Describe the maintenance required..."
                     class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all resize-none"
                   ></textarea>
@@ -385,7 +386,7 @@
                       Workshop
                     </label>
                     <input
-                      type="text"
+                      id="workshop" type="text"
                       placeholder="e.g. QuickFix Garage"
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
                     />
@@ -713,33 +714,9 @@
     </div>
 
     <!-- JavaScript -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        // Live Clock Functionality
-        const timeElement = document.getElementById("current-time");
-        const dateElement = document.getElementById("current-date");
-
-        function updateTime() {
-          const now = new Date();
-
-          // Format Time (e.g., 09:41 AM)
-          let hours = now.getHours();
-          const minutes = now.getMinutes().toString().padStart(2, "0");
-          const ampm = hours >= 12 ? "PM" : "AM";
-          hours = hours % 12;
-          hours = hours ? hours : 12; // the hour '0' should be '12'
-          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
-
-          // Format Date (e.g., Oct 24, 2026)
-          const options = { month: "short", day: "numeric", year: "numeric" };
-          dateElement.textContent = now.toLocaleDateString("en-US", options);
-        }
-
-        // Initial call and interval setup
-        updateTime();
-        setInterval(updateTime, 1000);
-      });
-    </script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/clock.js"></script>
+    <script src="/js/maintenance.js"></script>
 
     <!-- Modal: Complete Trip -->
     <div
