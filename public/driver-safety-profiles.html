@@ -2,13 +2,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TransitOps | Smart Transport Operations</title>
+    <title>Drivers | Smart Transport Operations</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
       rel="stylesheet"
     />
     <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script src="https://unpkg.com/reicon@latest/cdn/reicon.min.js"></script>
     <style>
       /* Custom scrollbar for a polished look */
       ::-webkit-scrollbar {
@@ -353,268 +354,51 @@
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06]"
                       >
-                        Vehicle
+                        Driver
                       </th>
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06]"
                       >
-                        Type &amp; Capacity
+                        License Number
                       </th>
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06]"
                       >
-                        Fuel &amp; Odometer
+                        Category
                       </th>
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06]"
                       >
-                        Purchase &amp; Cost
+                        License Expiry
                       </th>
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06]"
                       >
-                        Status
+                        Contact
                       </th>
                       <th
                         class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06] text-right"
                       >
-                        Actions
+                        Route
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06] text-right"
+                      >
+                        Completion
+                      </th>
+                      <th
+                        class="px-6 py-4 text-xs font-medium text-neutral-400 border-b border-white/[0.06] text-right"
+                      >
+                        Status
                       </th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-white/[0.06]">
-                    <tr class="hover:bg-white/[0.02] transition-colors group">
-                      <td class="px-6 py-4">
-                        <div class="flex items-center gap-3">
-                          <div
-                            class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neutral-300"
-                          >
-                            <iconify-icon
-                              icon="solar:bus-linear"
-                              width="20"
-                            ></iconify-icon>
-                          </div>
-                          <div>
-                            <p class="text-sm font-medium text-white">
-                              WB26AB1023
-                            </p>
-                            <p class="text-xs text-neutral-500">Volvo FH16</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Heavy Duty</p>
-                        <p class="text-xs text-neutral-500">Max: 44.0t</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Diesel</p>
-                        <p class="text-xs text-neutral-500">142,500 km</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">$185,000</p>
-                        <p class="text-xs text-neutral-500">Jan 12, 2022</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <span
-                          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/20"
-                        >
-                          Available
-                        </span>
-                      </td>
-                      <td class="px-6 py-4 text-right">
-                        <div
-                          class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:eye-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:pen-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#F59E0B] hover:bg-[#F59E0B]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:wrench-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#EF4444] hover:bg-[#EF4444]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:trash-bin-trash-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-white/[0.02] transition-colors group">
-                      <td class="px-6 py-4">
-                        <div class="flex items-center gap-3">
-                          <div
-                            class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neutral-300"
-                          >
-                            <iconify-icon
-                              icon="solar:bus-linear"
-                              width="20"
-                            ></iconify-icon>
-                          </div>
-                          <div>
-                            <p class="text-sm font-medium text-white">
-                              MH12CD4055
-                            </p>
-                            <p class="text-xs text-neutral-500">Tata Prima</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Heavy Duty</p>
-                        <p class="text-xs text-neutral-500">Max: 35.0t</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Diesel</p>
-                        <p class="text-xs text-neutral-500">89,200 km</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">$145,000</p>
-                        <p class="text-xs text-neutral-500">Mar 05, 2023</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <span
-                          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20"
-                        >
-                          On Trip
-                        </span>
-                      </td>
-                      <td class="px-6 py-4 text-right">
-                        <div
-                          class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:eye-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:pen-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#F59E0B] hover:bg-[#F59E0B]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:wrench-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#EF4444] hover:bg-[#EF4444]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:trash-bin-trash-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr class="hover:bg-white/[0.02] transition-colors group">
-                      <td class="px-6 py-4">
-                        <div class="flex items-center gap-3">
-                          <div
-                            class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-neutral-300"
-                          >
-                            <iconify-icon
-                              icon="solar:bus-linear"
-                              width="20"
-                            ></iconify-icon>
-                          </div>
-                          <div>
-                            <p class="text-sm font-medium text-white">
-                              DL01ZZ9999
-                            </p>
-                            <p class="text-xs text-neutral-500">Scania R500</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Heavy Duty</p>
-                        <p class="text-xs text-neutral-500">Max: 40.0t</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">Diesel</p>
-                        <p class="text-xs text-neutral-500">210,000 km</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <p class="text-sm text-white">$195,000</p>
-                        <p class="text-xs text-neutral-500">Nov 18, 2021</p>
-                      </td>
-                      <td class="px-6 py-4">
-                        <span
-                          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#F59E0B]/10 text-[#F59E0B] border border-[#F59E0B]/20"
-                        >
-                          In Shop
-                        </span>
-                      </td>
-                      <td class="px-6 py-4 text-right">
-                        <div
-                          class="flex items-center justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:eye-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:pen-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#F59E0B] hover:bg-[#F59E0B]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:wrench-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                          <button
-                            class="p-1.5 text-neutral-400 hover:text-[#EF4444] hover:bg-[#EF4444]/10 rounded-lg transition-colors"
-                          >
-                            <iconify-icon
-                              icon="solar:trash-bin-trash-linear"
-                              width="18"
-                            ></iconify-icon>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  </tbody>
+
+                  <tbody
+                    id="drivers-table-body"
+                    class="divide-y divide-white/[0.06]"
+                  ></tbody>
+                  
                 </table>
               </div>
               <div
@@ -654,32 +438,7 @@
     </div>
 
     <!-- JavaScript -->
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        // Live Clock Functionality
-        const timeElement = document.getElementById("current-time");
-        const dateElement = document.getElementById("current-date");
-
-        function updateTime() {
-          const now = new Date();
-
-          // Format Time (e.g., 09:41 AM)
-          let hours = now.getHours();
-          const minutes = now.getMinutes().toString().padStart(2, "0");
-          const ampm = hours >= 12 ? "PM" : "AM";
-          hours = hours % 12;
-          hours = hours ? hours : 12; // the hour '0' should be '12'
-          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
-
-          // Format Date (e.g., Oct 24, 2026)
-          const options = { month: "short", day: "numeric", year: "numeric" };
-          dateElement.textContent = now.toLocaleDateString("en-US", options);
-        }
-
-        // Initial call and interval setup
-        updateTime();
-        setInterval(updateTime, 1000);
-      });
-    </script>
+    <script src="js/clock.js"></script>
+    <script src="js/drivers.js"></script>
   </body>
 </html>
