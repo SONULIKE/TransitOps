@@ -1,0 +1,880 @@
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitOps | Settings &amp; RBAC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+      /* Custom scrollbar for a polished look */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      /* Subtly animated progress bar fill */
+      @keyframes progress-fill {
+        from {
+          width: 0;
+        }
+      }
+      .animate-progress {
+        animation: progress-fill 1s ease-out forwards;
+      }
+      /* Fade in animation for content */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+      }
+      .delay-100 {
+        animation-delay: 100ms;
+      }
+      .delay-200 {
+        animation-delay: 200ms;
+      }
+      .delay-300 {
+        animation-delay: 300ms;
+      }
+    </style>
+    <style>
+      @keyframes grow-y {
+        from {
+          transform: scaleY(0);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
+      .animate-grow-y {
+        transform-origin: bottom;
+        animation: grow-y 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#0B0B0D] text-neutral-300 font-sans antialiased flex h-screen overflow-hidden selection:bg-[#F59E0B]/30 selection:text-white"
+  >
+    <!-- Sidebar -->
+    <aside
+      class="w-64 flex-shrink-0 border-r border-white/[0.06] bg-[#111113] hidden lg:flex flex-col z-20"
+    >
+      <!-- Logo -->
+      <div
+        class="h-16 flex flex-col justify-center px-6 border-b border-white/[0.06]"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-6 h-6 rounded bg-[#F59E0B] flex items-center justify-center text-[#111113]"
+          >
+            <iconify-icon
+              icon="solar:routing-2-linear"
+              width="16"
+              stroke-width="2"
+            ></iconify-icon>
+          </div>
+          <h1 class="text-lg font-semibold tracking-tight text-white">
+            TransitOps
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mb-2 uppercase tracking-wider"
+        >
+          Overview
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:widget-5-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors text-neutral-400 hover:text-white hover:bg-white/5"
+        >
+          <iconify-icon
+            icon="solar:bus-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fleet</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:user-id-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Drivers</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:map-arrow-up-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Trips</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          Operations
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:wrench-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Maintenance</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:gas-station-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fuel &amp; Expenses</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:chart-square-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Analytics</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          System
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors bg-[#F59E0B]/10 text-[#F59E0B]"
+        >
+          <iconify-icon
+            icon="solar:settings-bold"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <!-- User Profile Bottom -->
+      <div class="p-4 border-t border-white/[0.06]">
+        <div
+          class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <div
+            class="w-9 h-9 rounded-full bg-white/10 border border-white/[0.06] flex items-center justify-center text-white text-sm font-medium"
+          >
+            AS
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Ayush Sharma</p>
+            <p class="text-xs text-neutral-500 truncate">Dispatcher</p>
+          </div>
+          <iconify-icon
+            icon="solar:logout-2-linear"
+            width="18"
+            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
+          ></iconify-icon>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]">
+      <!-- Header -->
+      <header
+        class="h-16 flex-shrink-0 sticky top-0 z-10 backdrop-blur-md bg-[#0B0B0D]/80 border-b border-white/[0.06] px-8 flex items-center justify-between"
+      >
+        <!-- Left: Search -->
+        <div class="flex-1 flex items-center">
+          <div class="relative w-full max-w-md hidden md:block">
+            <iconify-icon
+              icon="solar:magnifer-linear"
+              width="18"
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
+            ></iconify-icon>
+            <input
+              type="text"
+              placeholder="Search trips, vehicles, or drivers..."
+              class="w-full bg-white/5 border border-white/[0.06] rounded-xl py-1.5 pl-10 pr-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+            />
+          </div>
+          <button class="md:hidden text-neutral-400 hover:text-white">
+            <iconify-icon
+              icon="solar:hamburger-menu-linear"
+              width="24"
+            ></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Center: Time -->
+        <div
+          class="flex-1 flex justify-center hidden sm:flex text-sm font-medium text-neutral-400 gap-4"
+        >
+          <span id="current-date">Jul 12, 2026</span>
+          <span class="w-px h-4 bg-white/10 mt-0.5"></span>
+          <span id="current-time" class="text-white w-20 text-center">
+            11:26 AM
+          </span>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="flex-1 flex items-center justify-end gap-4">
+          <button
+            class="relative p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+          >
+            <iconify-icon icon="solar:bell-linear" width="20"></iconify-icon>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F59E0B] rounded-full border border-[#0B0B0D]"
+            ></span>
+          </button>
+          <button
+            class="p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors hidden sm:block"
+          >
+            <iconify-icon icon="solar:moon-linear" width="20"></iconify-icon>
+          </button>
+          <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3B82F6] to-[#F59E0B] p-[1px]"
+            >
+              <div
+                class="w-full h-full rounded-full bg-[#111113] border border-white/[0.06] flex items-center justify-center text-xs font-medium text-white"
+              >
+                AS
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Scrollable Area -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <div class="max-w-[1600px] mx-auto space-y-8 pb-12">
+          <!-- Greeting -->
+
+          <!-- KPIs -->
+
+          <!-- Fleet Status & Cost Split -->
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in delay-100 mb-8"
+          >
+            <div>
+              <h2
+                class="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
+              >
+                Settings &amp; Role-Based Access Control (RBAC)
+              </h2>
+              <p class="text-sm text-neutral-400 mt-1">
+                Configure application preferences and user permissions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recent Trips Table Section -->
+
+          <!-- Two Column Lower Section -->
+
+          <!-- Footer -->
+          <div class="flex flex-col gap-8 w-full mb-8">
+            <div
+              class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full animate-fade-in delay-200"
+            >
+              <div class="lg:col-span-4 flex flex-col gap-6">
+                <div
+                  class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-6 shadow-sm flex flex-col"
+                >
+                  <div class="mb-6">
+                    <h3
+                      class="text-base font-semibold tracking-tight text-white"
+                    >
+                      General Settings
+                    </h3>
+                    <p class="text-sm text-neutral-400 mt-1">
+                      Configure operational preferences.
+                    </p>
+                  </div>
+                  <form class="space-y-4">
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-neutral-400 mb-1.5"
+                      >
+                        Depot Name
+                      </label>
+                      <input
+                        type="text"
+                        value="Gandhinagar Depot GT4"
+                        class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        class="block text-xs font-medium text-neutral-400 mb-1.5"
+                      >
+                        Organization Name
+                      </label>
+                      <input
+                        type="text"
+                        value="TransitOps Logistics"
+                        class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                      />
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="col-span-2">
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Currency
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="inr" selected="">INR (₹)</option>
+                          <option value="usd">USD ($)</option>
+                          <option value="eur">EUR (€)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Distance Unit
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="km" selected="">Kilometers</option>
+                          <option value="mi">Miles</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Weight Unit
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="kg" selected="">Kilograms</option>
+                          <option value="t">Tonnes</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Fuel Unit
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="l" selected="">Litres</option>
+                          <option value="gal">Gallons</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Timezone
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="asia/kolkata" selected="">
+                            Asia/Kolkata
+                          </option>
+                        </select>
+                      </div>
+                      <div class="col-span-2">
+                        <label
+                          class="block text-xs font-medium text-neutral-400 mb-1.5"
+                        >
+                          Language
+                        </label>
+                        <select
+                          class="w-full bg-white/5 border border-white/[0.06] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+                        >
+                          <option value="en" selected="">English</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="pt-4 flex flex-col gap-3">
+                      <button
+                        type="button"
+                        class="w-full px-5 py-2.5 bg-[#F59E0B] hover:bg-[#F59E0B]/90 text-[#111113] text-sm font-semibold rounded-xl transition-colors"
+                      >
+                        Save Changes
+                      </button>
+                      <button
+                        type="button"
+                        class="w-full px-5 py-2.5 bg-transparent border border-white/[0.06] hover:bg-white/5 text-white text-sm font-semibold rounded-xl transition-colors"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+              <div class="lg:col-span-8 flex flex-col gap-6">
+                <div
+                  class="bg-[#17181C] border border-white/[0.06] rounded-2xl shadow-sm flex flex-col overflow-hidden"
+                >
+                  <div class="p-6 border-b border-white/[0.06]">
+                    <h3
+                      class="text-base font-semibold tracking-tight text-white"
+                    >
+                      Role-Based Access Control (RBAC)
+                    </h3>
+                    <p class="text-sm text-neutral-400 mt-1">
+                      Manage module permissions for each system role.
+                    </p>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-neutral-300">
+                      <thead
+                        class="bg-white/[0.02] border-b border-white/[0.06] text-xs uppercase tracking-wider text-neutral-500 font-medium"
+                      >
+                        <tr>
+                          <th class="px-6 py-4">Role</th>
+                          <th class="px-4 py-4 text-center">Fleet</th>
+                          <th class="px-4 py-4 text-center">Drivers</th>
+                          <th class="px-4 py-4 text-center">Trips</th>
+                          <th class="px-4 py-4 text-center">Maintenance</th>
+                          <th class="px-4 py-4 text-center">Fuel &amp; Exp</th>
+                          <th class="px-4 py-4 text-center">Analytics</th>
+                          <th class="px-4 py-4 text-center">Settings</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-white/[0.06]">
+                        <tr class="hover:bg-white/[0.02] transition-colors">
+                          <td class="px-6 py-4 font-medium text-white">
+                            Fleet Manager
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition-colors">
+                          <td class="px-6 py-4 font-medium text-white">
+                            Dispatcher
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition-colors">
+                          <td class="px-6 py-4 font-medium text-white">
+                            Safety Officer
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                        </tr>
+                        <tr class="hover:bg-white/[0.02] transition-colors">
+                          <td class="px-6 py-4 font-medium text-white">
+                            Financial Analyst
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:eye-bold"
+                              class="text-[#3B82F6] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:check-circle-bold"
+                              class="text-[#22C55E] text-lg"
+                            ></iconify-icon>
+                          </td>
+                          <td class="px-4 py-4 text-center">
+                            <iconify-icon
+                              icon="solar:minus-circle-bold"
+                              class="text-neutral-600 text-lg"
+                            ></iconify-icon>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="p-4 bg-white/[0.02] border-t border-white/[0.06] flex flex-wrap items-center justify-center gap-6 text-xs text-neutral-400 font-medium"
+                  >
+                    <div class="flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:check-circle-bold"
+                        class="text-[#22C55E] text-base"
+                      ></iconify-icon>
+                      Full Access
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:eye-bold"
+                        class="text-[#3B82F6] text-base"
+                      ></iconify-icon>
+                      View Only
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <iconify-icon
+                        icon="solar:minus-circle-bold"
+                        class="text-neutral-600 text-base"
+                      ></iconify-icon>
+                      Restricted
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div
+                    class="bg-[#17181C] border border-white/[0.06] rounded-2xl p-6 shadow-sm"
+                  >
+                    <h4
+                      class="text-sm font-semibold tracking-tight text-white mb-5 flex items-center gap-2"
+                    >
+                      <iconify-icon
+                        icon="solar:users-group-rounded-linear"
+                        class="text-[#F59E0B] text-lg"
+                      ></iconify-icon>
+                      System Roles
+                    </h4>
+                    <div class="space-y-4">
+                      <div>
+                        <p class="text-sm font-medium text-white">
+                          Fleet Manager
+                        </p>
+                        <p class="text-xs text-neutral-500 mt-0.5">
+                          Complete fleet management
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-sm font-medium text-white">Dispatcher</p>
+                        <p class="text-xs text-neutral-500 mt-0.5">
+                          Trip planning and dispatch
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-sm font-medium text-white">
+                          Safety Officer
+                        </p>
+                        <p class="text-xs text-neutral-500 mt-0.5">
+                          Driver compliance and safety monitoring
+                        </p>
+                      </div>
+                      <div>
+                        <p class="text-sm font-medium text-white">
+                          Financial Analyst
+                        </p>
+                        <p class="text-xs text-neutral-500 mt-0.5">
+                          Operational cost and analytics
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="bg-gradient-to-br from-[#17181C] to-[#0B0B0D] border border-[#F59E0B]/10 rounded-2xl p-6 shadow-sm flex flex-col relative overflow-hidden"
+                  >
+                    <div
+                      class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none"
+                    >
+                      <iconify-icon
+                        icon="solar:lock-password-unlocked-bold"
+                        width="160"
+                      ></iconify-icon>
+                    </div>
+                    <h4
+                      class="text-sm font-semibold tracking-tight text-white mb-5 flex items-center gap-2 relative z-10"
+                    >
+                      <iconify-icon
+                        icon="solar:shield-keyhole-linear"
+                        class="text-[#F59E0B] text-lg"
+                      ></iconify-icon>
+                      Business Rules
+                    </h4>
+                    <ul class="space-y-4 relative z-10">
+                      <li class="flex items-start gap-3">
+                        <div
+                          class="mt-0.5 w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                        >
+                          <iconify-icon
+                            icon="solar:eye-linear"
+                            width="14"
+                            class="text-[#3B82F6]"
+                          ></iconify-icon>
+                        </div>
+                        <span class="text-sm text-neutral-300 leading-snug">
+                          Users only see modules allowed by their assigned role.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <div
+                          class="mt-0.5 w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                        >
+                          <iconify-icon
+                            icon="solar:eye-closed-linear"
+                            width="14"
+                            class="text-neutral-500"
+                          ></iconify-icon>
+                        </div>
+                        <span class="text-sm text-neutral-300 leading-snug">
+                          Unauthorized modules remain hidden.
+                        </span>
+                      </li>
+                      <li class="flex items-start gap-3">
+                        <div
+                          class="mt-0.5 w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
+                        >
+                          <iconify-icon
+                            icon="solar:shield-check-linear"
+                            width="14"
+                            class="text-[#22C55E]"
+                          ></iconify-icon>
+                        </div>
+                        <span class="text-sm text-neutral-300 leading-snug">
+                          Role permissions are enforced throughout the
+                          application.
+                        </span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer
+            class="mt-8 border-t border-white/[0.06] pt-6 pb-2 text-center sm:text-left animate-fade-in delay-300"
+          >
+            <p class="text-xs text-neutral-600 font-medium">
+              TransitOps © 2026. Enterprise Edition.
+            </p>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Live Clock Functionality
+        const timeElement = document.getElementById("current-time");
+        const dateElement = document.getElementById("current-date");
+
+        function updateTime() {
+          const now = new Date();
+
+          // Format Time (e.g., 09:41 AM)
+          let hours = now.getHours();
+          const minutes = now.getMinutes().toString().padStart(2, "0");
+          const ampm = hours >= 12 ? "PM" : "AM";
+          hours = hours % 12;
+          hours = hours ? hours : 12; // the hour '0' should be '12'
+          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
+
+          // Format Date (e.g., Oct 24, 2026)
+          const options = { month: "short", day: "numeric", year: "numeric" };
+          dateElement.textContent = now.toLocaleDateString("en-US", options);
+        }
+
+        // Initial call and interval setup
+        updateTime();
+        setInterval(updateTime, 1000);
+      });
+    </script>
+
+    <!-- Modal: Complete Trip -->
+  </body>
+</html>
