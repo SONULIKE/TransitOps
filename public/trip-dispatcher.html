@@ -1,0 +1,1152 @@
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TransitOps | Smart Transport Operations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <style>
+      /* Custom scrollbar for a polished look */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      /* Subtly animated progress bar fill */
+      @keyframes progress-fill {
+        from {
+          width: 0;
+        }
+      }
+      .animate-progress {
+        animation: progress-fill 1s ease-out forwards;
+      }
+      /* Fade in animation for content */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in {
+        animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        opacity: 0;
+      }
+      .delay-100 {
+        animation-delay: 100ms;
+      }
+      .delay-200 {
+        animation-delay: 200ms;
+      }
+      .delay-300 {
+        animation-delay: 300ms;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#0B0B0D] text-neutral-300 font-sans antialiased flex h-screen overflow-hidden selection:bg-[#F59E0B]/30 selection:text-white"
+  >
+    <!-- Sidebar -->
+    <aside
+      class="w-64 flex-shrink-0 border-r border-white/[0.06] bg-[#111113] hidden lg:flex flex-col z-20"
+    >
+      <!-- Logo -->
+      <div
+        class="h-16 flex flex-col justify-center px-6 border-b border-white/[0.06]"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-6 h-6 rounded bg-[#F59E0B] flex items-center justify-center text-[#111113]"
+          >
+            <iconify-icon
+              icon="solar:routing-2-linear"
+              width="16"
+              stroke-width="2"
+            ></iconify-icon>
+          </div>
+          <h1 class="text-lg font-semibold tracking-tight text-white">
+            TransitOps
+          </h1>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mb-2 uppercase tracking-wider"
+        >
+          Overview
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:widget-5-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Dashboard</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors text-neutral-400 hover:text-white hover:bg-white/5"
+        >
+          <iconify-icon
+            icon="solar:bus-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fleet</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:user-id-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Drivers</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors bg-[#F59E0B]/10 text-[#F59E0B]"
+        >
+          <iconify-icon
+            icon="solar:map-arrow-up-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Trips</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          Operations
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors justify-between"
+        >
+          <div class="flex items-center gap-3">
+            <iconify-icon
+              icon="solar:wrench-linear"
+              width="20"
+              stroke-width="1.5"
+            ></iconify-icon>
+            <span class="text-sm font-medium">Maintenance</span>
+          </div>
+          <span
+            class="bg-[#EF4444]/10 text-[#EF4444] text-xs px-2 py-0.5 rounded-md"
+          >
+            2
+          </span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:gas-station-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Fuel &amp; Expenses</span>
+        </a>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:chart-square-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Analytics</span>
+        </a>
+
+        <p
+          class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
+        >
+          System
+        </p>
+        <a
+          href="#"
+          class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+        >
+          <iconify-icon
+            icon="solar:settings-linear"
+            width="20"
+            stroke-width="1.5"
+          ></iconify-icon>
+          <span class="text-sm font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <!-- User Profile Bottom -->
+      <div class="p-4 border-t border-white/[0.06]">
+        <div
+          class="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          <div
+            class="w-9 h-9 rounded-full bg-white/10 border border-white/[0.06] flex items-center justify-center text-white text-sm font-medium"
+          >
+            AS
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-white truncate">Ayush Sharma</p>
+            <p class="text-xs text-neutral-500 truncate">Dispatcher</p>
+          </div>
+          <iconify-icon
+            icon="solar:logout-2-linear"
+            width="18"
+            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
+          ></iconify-icon>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]">
+      <!-- Header -->
+      <header
+        class="h-16 flex-shrink-0 sticky top-0 z-10 backdrop-blur-md bg-[#0B0B0D]/80 border-b border-white/[0.06] px-8 flex items-center justify-between"
+      >
+        <!-- Left: Search -->
+        <div class="flex-1 flex items-center">
+          <div class="relative w-full max-w-md hidden md:block">
+            <iconify-icon
+              icon="solar:magnifer-linear"
+              width="18"
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
+            ></iconify-icon>
+            <input
+              type="text"
+              placeholder="Search trips, vehicles, or drivers..."
+              class="w-full bg-white/5 border border-white/[0.06] rounded-xl py-1.5 pl-10 pr-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+            />
+          </div>
+          <button class="md:hidden text-neutral-400 hover:text-white">
+            <iconify-icon
+              icon="solar:hamburger-menu-linear"
+              width="24"
+            ></iconify-icon>
+          </button>
+        </div>
+
+        <!-- Center: Time -->
+        <div
+          class="flex-1 flex justify-center hidden sm:flex text-sm font-medium text-neutral-400 gap-4"
+        >
+          <span id="current-date">Jul 12, 2026</span>
+          <span class="w-px h-4 bg-white/10 mt-0.5"></span>
+          <span id="current-time" class="text-white w-20 text-center"
+            >11:07 AM</span
+          >
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="flex-1 flex items-center justify-end gap-4">
+          <button
+            class="relative p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+          >
+            <iconify-icon icon="solar:bell-linear" width="20"></iconify-icon>
+            <span
+              class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F59E0B] rounded-full border border-[#0B0B0D]"
+            ></span>
+          </button>
+          <button
+            class="p-2 text-neutral-400 hover:text-white hover:bg-white/5 rounded-full transition-colors hidden sm:block"
+          >
+            <iconify-icon icon="solar:moon-linear" width="20"></iconify-icon>
+          </button>
+          <div class="h-6 w-px bg-white/10 hidden sm:block"></div>
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3B82F6] to-[#F59E0B] p-[1px]"
+            >
+              <div
+                class="w-full h-full rounded-full bg-[#111113] border border-white/[0.06] flex items-center justify-center text-xs font-medium text-white"
+              >
+                AS
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Scrollable Area -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-8">
+        <div class="max-w-[1600px] mx-auto space-y-8 pb-12">
+          <!-- Greeting -->
+
+          <!-- KPIs -->
+
+          <!-- Fleet Status & Cost Split -->
+          <div class="space-y-6 animate-fade-in delay-200"></div>
+
+          <!-- Recent Trips Table Section -->
+
+          <!-- Two Column Lower Section -->
+
+          <!-- Footer -->
+          <div
+            class="flex flex-col lg:flex-row gap-8 animate-fade-in delay-100 w-full mb-8"
+          >
+            <!-- LEFT PANEL -->
+            <div class="w-full lg:w-1/2 flex flex-col gap-6">
+              <!-- Title & Stepper -->
+              <div class="flex flex-col gap-4">
+                <h2
+                  class="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
+                >
+                  Create Trip
+                </h2>
+                <div class="flex items-center gap-2 text-xs font-medium">
+                  <div class="flex items-center gap-2 text-[#F59E0B]">
+                    <span
+                      class="w-5 h-5 rounded-full bg-[#F59E0B]/20 flex items-center justify-center border border-[#F59E0B]/30"
+                    >
+                      1
+                    </span>
+                    <span>Draft</span>
+                  </div>
+                  <div class="w-8 h-px bg-white/10"></div>
+                  <div class="flex items-center gap-2 text-neutral-500">
+                    <span
+                      class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center border border-white/10"
+                    >
+                      2
+                    </span>
+                    <span>Dispatched</span>
+                  </div>
+                  <div class="w-8 h-px bg-white/10"></div>
+                  <div class="flex items-center gap-2 text-neutral-500">
+                    <span
+                      class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center border border-white/10"
+                    >
+                      3
+                    </span>
+                    <span>Completed</span>
+                  </div>
+                  <div class="w-8 h-px bg-white/10"></div>
+                  <div class="flex items-center gap-2 text-neutral-500">
+                    <span
+                      class="w-5 h-5 rounded-full bg-white/5 flex items-center justify-center border border-white/10"
+                    >
+                      4
+                    </span>
+                    <span>Cancelled</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Card -->
+              <div
+                class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-6 space-y-6 shadow-sm"
+              >
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Source
+                    </label>
+                    <select
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" disabled="" selected="">
+                        Select Source
+                      </option>
+                      <option>Gandhinagar Depot</option>
+                      <option>Vadva Industrial Area</option>
+                      <option>Mansa</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Destination
+                    </label>
+                    <select
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" disabled="" selected="">
+                        Select Destination
+                      </option>
+                      <option>Ahmedabad Hub</option>
+                      <option>Sanand Warehouse</option>
+                      <option>Kalol Depot</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Vehicle (Available only)
+                    </label>
+                    <select
+                      id="vehicle-select"
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" disabled="" selected="">
+                        Select Vehicle
+                      </option>
+                      <option value="500">Van-05 (500 kg)</option>
+                      <option value="1200">Truck-04 (1200 kg)</option>
+                      <option value="44000">Volvo FH16 (44,000 kg)</option>
+                    </select>
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Driver (Available only)
+                    </label>
+                    <select
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                    >
+                      <option value="" disabled="" selected="">
+                        Select Driver
+                      </option>
+                      <option>Alex</option>
+                      <option>Rahul</option>
+                      <option>Suresh</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Cargo Weight (kg)
+                    </label>
+                    <input
+                      type="number"
+                      id="cargo-weight"
+                      placeholder="e.g. 420"
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
+                    />
+                  </div>
+                  <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-neutral-400">
+                      Planned Distance (km)
+                    </label>
+                    <input
+                      type="number"
+                      placeholder="e.g. 150"
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
+                    />
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="text-xs font-medium text-neutral-400">
+                    Expected Delivery Date
+                  </label>
+                  <input
+                    type="date"
+                    class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all [color-scheme:dark]"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-medium text-neutral-400">
+                    Special Instructions
+                  </label>
+                  <textarea
+                    rows="2"
+                    placeholder="Any specific requirements..."
+                    class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <div
+                  id="validation-card"
+                  class="bg-[#0B0B0D] rounded-xl border border-white/[0.06] p-4 flex flex-col gap-3 transition-colors duration-300"
+                >
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="text-neutral-400">Vehicle Capacity</span>
+                    <span id="val-cap" class="text-white font-medium">-</span>
+                  </div>
+                  <div class="flex justify-between items-center text-sm">
+                    <span class="text-neutral-400">Cargo Weight</span>
+                    <span id="val-weight" class="text-white font-medium">
+                      -
+                    </span>
+                  </div>
+                  <div class="h-px w-full bg-white/[0.06]"></div>
+                  <div class="flex justify-between items-center text-sm">
+                    <span id="val-rem-label" class="text-neutral-400">
+                      Remaining
+                    </span>
+                    <span id="val-rem" class="text-white font-medium">-</span>
+                  </div>
+                  <div
+                    id="val-status-container"
+                    class="mt-1 flex items-center gap-2 text-sm font-medium text-neutral-500"
+                  >
+                    <iconify-icon
+                      id="val-icon"
+                      icon="solar:info-circle-linear"
+                      width="18"
+                    ></iconify-icon>
+                    <span id="val-status">Awaiting Input</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 pt-2">
+                  <button
+                    id="btn-dispatch"
+                    disabled=""
+                    class="flex-1 px-4 py-2 bg-[#F59E0B] hover:bg-[#F59E0B]/90 text-[#111113] disabled:opacity-50 disabled:hover:bg-[#F59E0B] rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(245,158,11,0.2)] disabled:shadow-none"
+                  >
+                    <iconify-icon
+                      icon="solar:routing-2-linear"
+                      width="18"
+                    ></iconify-icon>
+                    Dispatch
+                  </button>
+                  <button
+                    class="px-4 py-2 bg-transparent border border-white/[0.1] hover:bg-white/5 text-white rounded-xl text-sm font-medium transition-all"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="bg-[#3B82F6]/10 border border-[#3B82F6]/20 rounded-xl p-4 flex gap-3 animate-fade-in delay-200"
+              >
+                <iconify-icon
+                  icon="solar:info-circle-linear"
+                  width="20"
+                  class="text-[#3B82F6] flex-shrink-0 mt-0.5"
+                ></iconify-icon>
+                <div>
+                  <p class="text-sm font-medium text-[#3B82F6] mb-1">
+                    Dispatch Automation
+                  </p>
+                  <p class="text-xs text-[#3B82F6]/80 leading-relaxed">
+                    Dispatching automatically changes the assigned Vehicle and
+                    Driver status from
+                    <strong class="font-semibold">Available</strong>
+                    to
+                    <strong class="font-semibold">On Trip</strong>
+                    .
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="bg-[#17181C] border border-white/[0.06] rounded-xl p-6 mt-auto animate-fade-in delay-300"
+              >
+                <p
+                  class="text-xs font-medium text-neutral-500 mb-5 uppercase tracking-wider"
+                >
+                  Operational Workflow
+                </p>
+                <div
+                  class="flex items-center justify-between text-xs text-neutral-400 relative"
+                >
+                  <div
+                    class="absolute left-6 right-6 top-4 h-px bg-white/[0.06] -z-10"
+                  ></div>
+                  <div class="flex flex-col items-center gap-2 bg-[#17181C]">
+                    <div
+                      class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-white"
+                    >
+                      <iconify-icon
+                        icon="solar:routing-2-linear"
+                      ></iconify-icon>
+                    </div>
+                    <span>Dispatch</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2 bg-[#17181C]">
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#3B82F6]/10 flex items-center justify-center border border-[#3B82F6]/20 text-[#3B82F6] shadow-[0_0_10px_rgba(59,130,246,0.2)]"
+                    >
+                      <iconify-icon icon="solar:bus-linear"></iconify-icon>
+                    </div>
+                    <span>On Trip</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2 bg-[#17181C]">
+                    <div
+                      class="w-8 h-8 rounded-full bg-[#22C55E]/10 flex items-center justify-center border border-[#22C55E]/20 text-[#22C55E]"
+                    >
+                      <iconify-icon
+                        icon="solar:check-circle-linear"
+                      ></iconify-icon>
+                    </div>
+                    <span>Complete</span>
+                  </div>
+                  <div class="flex flex-col items-center gap-2 bg-[#17181C]">
+                    <div
+                      class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center border border-white/10 text-white"
+                    >
+                      <iconify-icon
+                        icon="solar:gas-station-linear"
+                      ></iconify-icon>
+                    </div>
+                    <span>Log Fuel</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="w-full lg:w-1/2 flex flex-col gap-6">
+              <div class="flex items-center justify-between h-[38px]">
+                <h2
+                  class="text-2xl sm:text-3xl font-semibold tracking-tight text-white"
+                >
+                  Live Dispatch Board
+                </h2>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Card 1: Dispatched -->
+                <div
+                  class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-5 hover:bg-white/[0.02] transition-colors group"
+                >
+                  <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                      <span class="text-sm font-semibold text-white">
+                        TR001
+                      </span>
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/20"
+                      >
+                        Dispatched
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                        title="View"
+                      >
+                        <iconify-icon
+                          icon="solar:eye-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                        title="Edit"
+                      >
+                        <iconify-icon
+                          icon="solar:pen-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-[#22C55E] hover:bg-[#22C55E]/10 rounded-lg transition-colors"
+                        title="Complete Trip"
+                        onclick="
+                          document
+                            .getElementById('complete-modal')
+                            .classList.remove('hidden')
+                        "
+                      >
+                        <iconify-icon
+                          icon="solar:check-circle-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-[#EF4444] hover:bg-[#EF4444]/10 rounded-lg transition-colors"
+                        title="Cancel Trip"
+                      >
+                        <iconify-icon
+                          icon="solar:close-circle-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-4 mb-5">
+                    <div
+                      class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-col">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Source
+                          </span>
+                          <span class="text-sm text-white font-medium">
+                            Gandhinagar Depot
+                          </span>
+                        </div>
+                        <iconify-icon
+                          icon="solar:arrow-right-linear"
+                          class="text-neutral-500"
+                        ></iconify-icon>
+                        <div class="flex flex-col text-right">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Destination
+                          </span>
+                          <span class="text-sm text-white font-medium">
+                            Ahmedabad Hub
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
+                      <p
+                        class="text-sm text-white font-medium flex items-center gap-1.5"
+                      >
+                        <iconify-icon
+                          icon="solar:bus-linear"
+                          class="text-neutral-400"
+                        ></iconify-icon>
+                        Van-05
+                      </p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Driver</p>
+                      <p
+                        class="text-sm text-white font-medium flex items-center gap-1.5"
+                      >
+                        <iconify-icon
+                          icon="solar:user-id-linear"
+                          class="text-neutral-400"
+                        ></iconify-icon>
+                        Alex
+                      </p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">ETA</p>
+                      <p class="text-sm text-[#F59E0B] font-medium">45 mins</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Cargo</p>
+                      <p class="text-sm text-white font-medium">450 kg</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: Draft -->
+                <div
+                  class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-5 hover:bg-white/[0.02] transition-colors group"
+                >
+                  <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                      <span class="text-sm font-semibold text-white">
+                        TR004
+                      </span>
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-white/10 text-neutral-300 border border-white/20"
+                      >
+                        Draft
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                        title="View"
+                      >
+                        <iconify-icon
+                          icon="solar:eye-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                        title="Edit"
+                      >
+                        <iconify-icon
+                          icon="solar:pen-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-[#EF4444] hover:bg-[#EF4444]/10 rounded-lg transition-colors"
+                        title="Cancel Trip"
+                      >
+                        <iconify-icon
+                          icon="solar:close-circle-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-4 mb-5">
+                    <div
+                      class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-col">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Source
+                          </span>
+                          <span class="text-sm text-white font-medium">
+                            Vadva Ind. Area
+                          </span>
+                        </div>
+                        <iconify-icon
+                          icon="solar:arrow-right-linear"
+                          class="text-neutral-500"
+                        ></iconify-icon>
+                        <div class="flex flex-col text-right">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Destination
+                          </span>
+                          <span class="text-sm text-white font-medium">
+                            Sanand Warehouse
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
+                      <p
+                        class="text-sm text-white font-medium flex items-center gap-1.5"
+                      >
+                        <iconify-icon
+                          icon="solar:bus-linear"
+                          class="text-neutral-400"
+                        ></iconify-icon>
+                        Truck-04
+                      </p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Driver</p>
+                      <p
+                        class="text-sm text-white font-medium flex items-center gap-1.5"
+                      >
+                        <iconify-icon
+                          icon="solar:user-id-linear"
+                          class="text-neutral-400"
+                        ></iconify-icon>
+                        Suresh
+                      </p>
+                    </div>
+                    <div class="col-span-2">
+                      <p class="text-xs text-neutral-500 mb-1">Notes</p>
+                      <p class="text-sm text-neutral-400 italic">
+                        Waiting for Dispatch
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 3: Cancelled -->
+                <div
+                  class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-5 hover:bg-white/[0.02] transition-colors group opacity-60 hover:opacity-100"
+                >
+                  <div class="flex justify-between items-start mb-4">
+                    <div class="flex items-center gap-3">
+                      <span class="text-sm font-semibold text-neutral-300">
+                        TR006
+                      </span>
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-wider bg-[#EF4444]/10 text-[#EF4444] border border-[#EF4444]/20"
+                      >
+                        Cancelled
+                      </span>
+                    </div>
+                    <div
+                      class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
+                      <button
+                        class="p-1.5 text-neutral-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+                        title="View"
+                      >
+                        <iconify-icon
+                          icon="solar:eye-linear"
+                          width="18"
+                        ></iconify-icon>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-4 mb-5">
+                    <div
+                      class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex flex-col">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Source
+                          </span>
+                          <span class="text-sm text-neutral-300 font-medium">
+                            Mansa
+                          </span>
+                        </div>
+                        <iconify-icon
+                          icon="solar:arrow-right-linear"
+                          class="text-neutral-500"
+                        ></iconify-icon>
+                        <div class="flex flex-col text-right">
+                          <span
+                            class="text-[10px] text-neutral-500 uppercase tracking-wider"
+                          >
+                            Destination
+                          </span>
+                          <span class="text-sm text-neutral-300 font-medium">
+                            Kalol Depot
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
+                      <p class="text-sm text-neutral-500">—</p>
+                    </div>
+                    <div>
+                      <p class="text-xs text-neutral-500 mb-1">Driver</p>
+                      <p class="text-sm text-neutral-500">—</p>
+                    </div>
+                    <div class="col-span-2">
+                      <p class="text-xs text-neutral-500 mb-1">Reason</p>
+                      <p class="text-sm text-[#EF4444]">
+                        Vehicle sent for maintenance
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer
+            class="mt-8 border-t border-white/[0.06] pt-6 pb-2 text-center sm:text-left animate-fade-in delay-300"
+          >
+            <p class="text-xs text-neutral-600 font-medium">
+              TransitOps © 2026. Enterprise Edition.
+            </p>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Live Clock Functionality
+        const timeElement = document.getElementById("current-time");
+        const dateElement = document.getElementById("current-date");
+
+        function updateTime() {
+          const now = new Date();
+
+          // Format Time (e.g., 09:41 AM)
+          let hours = now.getHours();
+          const minutes = now.getMinutes().toString().padStart(2, "0");
+          const ampm = hours >= 12 ? "PM" : "AM";
+          hours = hours % 12;
+          hours = hours ? hours : 12; // the hour '0' should be '12'
+          timeElement.textContent = `${hours}:${minutes} ${ampm}`;
+
+          // Format Date (e.g., Oct 24, 2026)
+          const options = { month: "short", day: "numeric", year: "numeric" };
+          dateElement.textContent = now.toLocaleDateString("en-US", options);
+        }
+
+        // Initial call and interval setup
+        updateTime();
+        setInterval(updateTime, 1000);
+      });
+    </script>
+
+    <!-- Modal: Complete Trip -->
+    <div
+      id="complete-modal"
+      class="fixed inset-0 z-50 hidden bg-[#0B0B0D]/80 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-[#17181C] border border-white/[0.06] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-fade-in"
+      >
+        <div
+          class="p-5 border-b border-white/[0.06] flex items-center justify-between"
+        >
+          <h3 class="text-lg font-semibold tracking-tight text-white">
+            Complete Trip TR001
+          </h3>
+          <button
+            onclick="
+              document.getElementById('complete-modal').classList.add('hidden')
+            "
+            class="text-neutral-400 hover:text-white transition-colors"
+          >
+            <iconify-icon
+              icon="solar:close-circle-linear"
+              width="24"
+            ></iconify-icon>
+          </button>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-neutral-400">
+              Final Odometer (km)
+            </label>
+            <input
+              type="number"
+              placeholder="e.g. 143000"
+              class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all"
+            />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-neutral-400">
+              Fuel Consumed (Litres)
+            </label>
+            <input
+              type="number"
+              placeholder="e.g. 85"
+              class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all"
+            />
+          </div>
+          <div class="space-y-1.5">
+            <label class="text-xs font-medium text-neutral-400">
+              Trip Notes
+            </label>
+            <textarea
+              rows="2"
+              placeholder="Any issues during trip?"
+              class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all resize-none"
+            ></textarea>
+          </div>
+        </div>
+        <div class="p-5 border-t border-white/[0.06] flex items-center gap-3">
+          <button
+            onclick="
+              document.getElementById('complete-modal').classList.add('hidden')
+            "
+            class="flex-1 px-4 py-2 bg-transparent border border-white/[0.1] hover:bg-white/5 text-white rounded-xl text-sm font-medium transition-all"
+          >
+            Cancel
+          </button>
+          <button
+            onclick="
+              document.getElementById('complete-modal').classList.add('hidden')
+            "
+            class="flex-1 px-4 py-2 bg-[#22C55E] hover:bg-[#22C55E]/90 text-[#111113] rounded-xl text-sm font-medium transition-all shadow-[0_0_15px_rgba(34,197,94,0.2)]"
+          >
+            Complete Trip
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const vehicleSelect = document.getElementById("vehicle-select");
+        const cargoInput = document.getElementById("cargo-weight");
+        const valCap = document.getElementById("val-cap");
+        const valWeight = document.getElementById("val-weight");
+        const valRem = document.getElementById("val-rem");
+        const valRemLabel = document.getElementById("val-rem-label");
+        const valStatus = document.getElementById("val-status");
+        const valIcon = document.getElementById("val-icon");
+        const valCard = document.getElementById("validation-card");
+        const btnDispatch = document.getElementById("btn-dispatch");
+
+        function validate() {
+          if (!vehicleSelect || !cargoInput) return;
+          const cap = parseInt(vehicleSelect.value);
+          const weight = parseInt(cargoInput.value);
+
+          if (!cap) {
+            valCap.textContent = "-";
+            valWeight.textContent = "-";
+            valRem.textContent = "-";
+            valStatus.textContent = "Awaiting Input";
+            btnDispatch.disabled = true;
+            valCard.className =
+              "bg-[#0B0B0D] rounded-xl border border-white/[0.06] p-4 flex flex-col gap-3 transition-colors duration-300";
+            valIcon.setAttribute("icon", "solar:info-circle-linear");
+            valIcon.className = "";
+            valStatus.className = "text-sm font-medium text-neutral-500";
+            valRemLabel.textContent = "Remaining";
+            return;
+          }
+
+          valCap.textContent = cap + " kg";
+
+          if (isNaN(weight) || weight <= 0) {
+            valWeight.textContent = "-";
+            valRem.textContent = cap + " kg";
+            valStatus.textContent = "Enter cargo weight";
+            btnDispatch.disabled = true;
+            valCard.className =
+              "bg-[#0B0B0D] rounded-xl border border-white/[0.06] p-4 flex flex-col gap-3 transition-colors duration-300";
+            valIcon.setAttribute("icon", "solar:info-circle-linear");
+            valIcon.className = "";
+            valStatus.className = "text-sm font-medium text-neutral-500";
+            valRemLabel.textContent = "Remaining";
+            return;
+          }
+
+          valWeight.textContent = weight + " kg";
+          const diff = cap - weight;
+
+          if (diff >= 0) {
+            valRemLabel.textContent = "Remaining";
+            valRem.textContent = diff + " kg";
+            valStatus.textContent = "Dispatch Allowed";
+            btnDispatch.disabled = false;
+
+            valCard.className =
+              "bg-[#22C55E]/10 rounded-xl border border-[#22C55E]/20 p-4 flex flex-col gap-3 transition-colors duration-300";
+            valIcon.setAttribute("icon", "solar:check-circle-linear");
+            valIcon.className = "text-[#22C55E]";
+            valStatus.className = "text-sm font-medium text-[#22C55E]";
+          } else {
+            valRemLabel.textContent = "Exceeded";
+            valRem.textContent = Math.abs(diff) + " kg";
+            valStatus.textContent = "Dispatch Blocked";
+            btnDispatch.disabled = true;
+
+            valCard.className =
+              "bg-[#EF4444]/10 rounded-xl border border-[#EF4444]/20 p-4 flex flex-col gap-3 transition-colors duration-300";
+            valIcon.setAttribute("icon", "solar:danger-circle-linear");
+            valIcon.className = "text-[#EF4444]";
+            valStatus.className = "text-sm font-medium text-[#EF4444]";
+          }
+        }
+
+        if (vehicleSelect) vehicleSelect.addEventListener("change", validate);
+        if (cargoInput) cargoInput.addEventListener("input", validate);
+      });
+    </script>
+  </body>
+</html>
