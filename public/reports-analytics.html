@@ -1,7 +1,7 @@
-<html lang="en" class="dark">
+<html class="dark" lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>TransitOps | Smart Transport Operations</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -91,8 +91,8 @@
           >
             <iconify-icon
               icon="solar:routing-2-linear"
-              width="16"
               stroke-width="2"
+              width="16"
             ></iconify-icon>
           </div>
           <h1 class="text-lg font-semibold tracking-tight text-white">
@@ -100,7 +100,6 @@
           </h1>
         </div>
       </div>
-
       <!-- Navigation -->
       <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
         <p
@@ -109,107 +108,104 @@
           Overview
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:widget-5-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Dashboard</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors text-neutral-400 hover:text-white hover:bg-white/5"
+          href="#"
         >
           <iconify-icon
             icon="solar:bus-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Fleet</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:user-id-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Drivers</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:map-arrow-up-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Trips</span>
         </a>
-
         <p
           class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
         >
           Operations
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:wrench-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Maintenance</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:gas-station-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Fuel &amp; Expenses</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors bg-[#F59E0B]/10 text-[#F59E0B]"
+          href="#"
         >
           <iconify-icon
             icon="solar:chart-square-bold"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Analytics</span>
         </a>
-
         <p
           class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
         >
           System
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:settings-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Settings</span>
         </a>
       </nav>
-
       <!-- User Profile Bottom -->
       <div class="p-4 border-t border-white/[0.06]">
         <div
@@ -225,16 +221,15 @@
             <p class="text-xs text-neutral-500 truncate">Dispatcher</p>
           </div>
           <iconify-icon
+            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
             icon="solar:logout-2-linear"
             width="18"
-            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
           ></iconify-icon>
         </div>
       </div>
     </aside>
-
     <!-- Main Area -->
-    <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]">
+    <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]" id="operationalCost">
       <!-- Header -->
       <header
         class="h-16 flex-shrink-0 sticky top-0 z-10 backdrop-blur-md bg-[#0B0B0D]/80 border-b border-white/[0.06] px-8 flex items-center justify-between"
@@ -243,14 +238,14 @@
         <div class="flex-1 flex items-center">
           <div class="relative w-full max-w-md hidden md:block">
             <iconify-icon
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
               icon="solar:magnifer-linear"
               width="18"
-              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
             ></iconify-icon>
             <input
-              type="text"
-              placeholder="Search trips, vehicles, or drivers..."
               class="w-full bg-white/5 border border-white/[0.06] rounded-xl py-1.5 pl-10 pr-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+              placeholder="Search trips, vehicles, or drivers..."
+              type="text"
             />
           </div>
           <button class="md:hidden text-neutral-400 hover:text-white">
@@ -260,18 +255,16 @@
             ></iconify-icon>
           </button>
         </div>
-
         <!-- Center: Time -->
         <div
           class="flex-1 flex justify-center hidden sm:flex text-sm font-medium text-neutral-400 gap-4"
         >
           <span id="current-date">Jul 12, 2026</span>
           <span class="w-px h-4 bg-white/10 mt-0.5"></span>
-          <span id="current-time" class="text-white w-20 text-center"
+          <span class="text-white w-20 text-center" id="current-time"
             >11:26 AM</span
           >
         </div>
-
         <!-- Right: Actions -->
         <div class="flex-1 flex items-center justify-end gap-4">
           <button
@@ -301,14 +294,14 @@
           </div>
         </div>
       </header>
-
       <!-- Main Content Scrollable Area -->
       <main class="flex-1 overflow-y-auto p-4 sm:p-8">
-        <div class="max-w-[1600px] mx-auto space-y-8 pb-12">
+        <div
+          class="max-w-[1600px] mx-auto space-y-8 pb-12"
+          id="operationalCost"
+        >
           <!-- Greeting -->
-
           <!-- KPIs -->
-
           <!-- Fleet Status & Cost Split -->
           <div
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in delay-100 mb-8"
@@ -325,15 +318,13 @@
               </p>
             </div>
           </div>
-
           <!-- Recent Trips Table Section -->
-
           <!-- Two Column Lower Section -->
-
           <!-- Footer -->
-          <div class="flex flex-col gap-8 w-full mb-8">
+          <div class="flex flex-col gap-8 w-full mb-8" id="operationalCost">
             <div
               class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in delay-100"
+              id="operationalCost"
             >
               <div
                 class="bg-[#17181C] border-l-4 border-l-[#3B82F6] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
@@ -355,6 +346,7 @@
                 </div>
                 <div
                   class="text-3xl font-semibold tracking-tight text-white mb-1"
+                  id="fuelEfficiency"
                 >
                   8.4
                   <span class="text-base text-neutral-500 font-medium ml-1">
@@ -383,6 +375,7 @@
                 </div>
                 <div
                   class="text-3xl font-semibold tracking-tight text-white mb-1"
+                  id="fleetUtilization"
                 >
                   81
                   <span class="text-base text-neutral-500 font-medium ml-1">
@@ -393,6 +386,7 @@
               </div>
               <div
                 class="bg-[#17181C] border-l-4 border-l-[#F59E0B] border-y border-r border-white/[0.06] rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:bg-white/[0.02] transition-colors"
+                id="operationalCost"
               >
                 <div class="flex items-center gap-3 mb-2">
                   <div
@@ -411,6 +405,7 @@
                 </div>
                 <div
                   class="text-3xl font-semibold tracking-tight text-white mb-1"
+                  id="operationalCost"
                 >
                   ₹34,070
                 </div>
@@ -436,6 +431,7 @@
                 </div>
                 <div
                   class="text-3xl font-semibold tracking-tight text-white mb-1"
+                  id="vehicleROI"
                 >
                   14.2
                   <span class="text-base text-neutral-500 font-medium ml-1">
@@ -739,8 +735,8 @@
                   class="text-sm font-semibold tracking-tight text-white mb-6 flex items-center gap-2"
                 >
                   <iconify-icon
-                    icon="solar:lightbulb-bolt-linear"
                     class="text-[#F59E0B]"
+                    icon="solar:lightbulb-bolt-linear"
                   ></iconify-icon>
                   Business Insights
                 </h3>
@@ -750,9 +746,9 @@
                       class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
                     >
                       <iconify-icon
+                        class="text-[#22C55E]"
                         icon="solar:graph-up-linear"
                         width="12"
-                        class="text-[#22C55E]"
                       ></iconify-icon>
                     </div>
                     <span class="text-sm text-neutral-300 leading-snug">
@@ -766,9 +762,9 @@
                       class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
                     >
                       <iconify-icon
+                        class="text-[#3B82F6]"
                         icon="solar:gas-station-linear"
                         width="12"
-                        class="text-[#3B82F6]"
                       ></iconify-icon>
                     </div>
                     <span class="text-sm text-neutral-300 leading-snug">
@@ -782,9 +778,9 @@
                       class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
                     >
                       <iconify-icon
+                        class="text-[#22C55E]"
                         icon="solar:wrench-linear"
                         width="12"
-                        class="text-[#22C55E]"
                       ></iconify-icon>
                     </div>
                     <span class="text-sm text-neutral-300 leading-snug">
@@ -798,9 +794,9 @@
                       class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
                     >
                       <iconify-icon
+                        class="text-[#EF4444]"
                         icon="solar:danger-triangle-linear"
                         width="12"
-                        class="text-[#EF4444]"
                       ></iconify-icon>
                     </div>
                     <span class="text-sm text-neutral-300 leading-snug">
@@ -813,9 +809,9 @@
                       class="mt-0.5 w-5 h-5 rounded bg-white/5 flex items-center justify-center border border-white/10 shrink-0"
                     >
                       <iconify-icon
+                        class="text-[#3B82F6]"
                         icon="solar:leaf-linear"
                         width="12"
-                        class="text-[#3B82F6]"
                       ></iconify-icon>
                     </div>
                     <span class="text-sm text-neutral-300 leading-snug">
@@ -840,8 +836,8 @@
                   class="text-sm font-semibold tracking-tight text-white mb-6 flex items-center gap-2 relative z-10"
                 >
                   <iconify-icon
-                    icon="solar:checklist-minimalistic-linear"
                     class="text-[#F59E0B]"
+                    icon="solar:checklist-minimalistic-linear"
                   ></iconify-icon>
                   Business Rules &amp; Metrics
                 </h3>
@@ -864,13 +860,13 @@
                         Fuel Efficiency
                       </span>
                       <iconify-icon
-                        icon="solar:equal-linear"
                         class="text-neutral-500"
+                        icon="solar:equal-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Distance</span>
                       <iconify-icon
-                        icon="solar:slash-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:slash-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Fuel Consumed</span>
                     </div>
@@ -893,13 +889,13 @@
                         Fleet Utilization
                       </span>
                       <iconify-icon
-                        icon="solar:equal-linear"
                         class="text-neutral-500"
+                        icon="solar:equal-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Vehicles On Trip</span>
                       <iconify-icon
-                        icon="solar:slash-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:slash-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Total Vehicles</span>
                     </div>
@@ -922,18 +918,18 @@
                         Operational Cost
                       </span>
                       <iconify-icon
-                        icon="solar:equal-linear"
                         class="text-neutral-500"
+                        icon="solar:equal-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Fuel</span>
                       <iconify-icon
-                        icon="solar:add-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:add-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Maintenance</span>
                       <iconify-icon
-                        icon="solar:add-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:add-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Other</span>
                     </div>
@@ -954,18 +950,18 @@
                     >
                       <span class="font-medium text-white">Vehicle ROI</span>
                       <iconify-icon
-                        icon="solar:equal-linear"
                         class="text-neutral-500"
+                        icon="solar:equal-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">(Revenue</span>
                       <iconify-icon
-                        icon="solar:minus-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:minus-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Op. Cost)</span>
                       <iconify-icon
-                        icon="solar:slash-circle-linear"
                         class="text-neutral-500 text-[10px]"
+                        icon="solar:slash-circle-linear"
                       ></iconify-icon>
                       <span class="text-neutral-400">Acq. Cost</span>
                     </div>
@@ -984,7 +980,6 @@
         </div>
       </main>
     </div>
-
     <!-- JavaScript -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -1013,7 +1008,8 @@
         setInterval(updateTime, 1000);
       });
     </script>
-
     <!-- Modal: Complete Trip -->
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/analytics.js"></script>
   </body>
 </html>
