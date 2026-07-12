@@ -1,7 +1,7 @@
-<html lang="en" class="dark">
+<html class="dark" lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>TransitOps | Smart Transport Operations</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -77,8 +77,8 @@
           >
             <iconify-icon
               icon="solar:routing-2-linear"
-              width="16"
               stroke-width="2"
+              width="16"
             ></iconify-icon>
           </div>
           <h1 class="text-lg font-semibold tracking-tight text-white">
@@ -86,7 +86,6 @@
           </h1>
         </div>
       </div>
-
       <!-- Navigation -->
       <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1">
         <p
@@ -95,64 +94,63 @@
           Overview
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:widget-5-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Dashboard</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors text-neutral-400 hover:text-white hover:bg-white/5"
+          href="#"
         >
           <iconify-icon
             icon="solar:bus-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Fleet</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:user-id-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Drivers</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl transition-colors bg-[#F59E0B]/10 text-[#F59E0B]"
+          href="#"
         >
           <iconify-icon
             icon="solar:map-arrow-up-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Trips</span>
         </a>
-
         <p
           class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
         >
           Operations
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors justify-between"
+          href="#"
         >
           <div class="flex items-center gap-3">
             <iconify-icon
               icon="solar:wrench-linear"
-              width="20"
               stroke-width="1.5"
+              width="20"
             ></iconify-icon>
             <span class="text-sm font-medium">Maintenance</span>
           </div>
@@ -163,46 +161,44 @@
           </span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:gas-station-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Fuel &amp; Expenses</span>
         </a>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:chart-square-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Analytics</span>
         </a>
-
         <p
           class="px-3 text-xs font-medium text-neutral-500 mt-6 mb-2 uppercase tracking-wider"
         >
           System
         </p>
         <a
-          href="#"
           class="flex items-center gap-3 px-3 py-2 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-colors"
+          href="#"
         >
           <iconify-icon
             icon="solar:settings-linear"
-            width="20"
             stroke-width="1.5"
+            width="20"
           ></iconify-icon>
           <span class="text-sm font-medium">Settings</span>
         </a>
       </nav>
-
       <!-- User Profile Bottom -->
       <div class="p-4 border-t border-white/[0.06]">
         <div
@@ -218,14 +214,13 @@
             <p class="text-xs text-neutral-500 truncate">Dispatcher</p>
           </div>
           <iconify-icon
+            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
             icon="solar:logout-2-linear"
             width="18"
-            class="text-neutral-500 hover:text-[#EF4444] transition-colors"
           ></iconify-icon>
         </div>
       </div>
     </aside>
-
     <!-- Main Area -->
     <div class="flex-1 flex flex-col min-w-0 bg-[#0B0B0D]">
       <!-- Header -->
@@ -236,14 +231,14 @@
         <div class="flex-1 flex items-center">
           <div class="relative w-full max-w-md hidden md:block">
             <iconify-icon
+              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
               icon="solar:magnifer-linear"
               width="18"
-              class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500"
             ></iconify-icon>
             <input
-              type="text"
-              placeholder="Search trips, vehicles, or drivers..."
               class="w-full bg-white/5 border border-white/[0.06] rounded-xl py-1.5 pl-10 pr-4 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 transition-all"
+              placeholder="Search trips, vehicles, or drivers..."
+              type="text"
             />
           </div>
           <button class="md:hidden text-neutral-400 hover:text-white">
@@ -253,18 +248,16 @@
             ></iconify-icon>
           </button>
         </div>
-
         <!-- Center: Time -->
         <div
           class="flex-1 flex justify-center hidden sm:flex text-sm font-medium text-neutral-400 gap-4"
         >
           <span id="current-date">Jul 12, 2026</span>
           <span class="w-px h-4 bg-white/10 mt-0.5"></span>
-          <span id="current-time" class="text-white w-20 text-center"
+          <span class="text-white w-20 text-center" id="current-time"
             >11:07 AM</span
           >
         </div>
-
         <!-- Right: Actions -->
         <div class="flex-1 flex items-center justify-end gap-4">
           <button
@@ -294,21 +287,15 @@
           </div>
         </div>
       </header>
-
       <!-- Main Content Scrollable Area -->
       <main class="flex-1 overflow-y-auto p-4 sm:p-8">
         <div class="max-w-[1600px] mx-auto space-y-8 pb-12">
           <!-- Greeting -->
-
           <!-- KPIs -->
-
           <!-- Fleet Status & Cost Split -->
           <div class="space-y-6 animate-fade-in delay-200"></div>
-
           <!-- Recent Trips Table Section -->
-
           <!-- Two Column Lower Section -->
-
           <!-- Footer -->
           <div
             class="flex flex-col lg:flex-row gap-8 animate-fade-in delay-100 w-full mb-8"
@@ -360,7 +347,6 @@
                   </div>
                 </div>
               </div>
-
               <!-- Form Card -->
               <div
                 class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-6 space-y-6 shadow-sm"
@@ -372,8 +358,9 @@
                     </label>
                     <select
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                      id="source"
                     >
-                      <option value="" disabled="" selected="">
+                      <option disabled="" selected="" value="">
                         Select Source
                       </option>
                       <option>Gandhinagar Depot</option>
@@ -387,8 +374,9 @@
                     </label>
                     <select
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                      id="destination"
                     >
-                      <option value="" disabled="" selected="">
+                      <option disabled="" selected="" value="">
                         Select Destination
                       </option>
                       <option>Ahmedabad Hub</option>
@@ -397,17 +385,16 @@
                     </select>
                   </div>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
                     <label class="text-xs font-medium text-neutral-400">
                       Vehicle (Available only)
                     </label>
                     <select
-                      id="vehicle-select"
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                      id="vehicle-select"
                     >
-                      <option value="" disabled="" selected="">
+                      <option disabled="" selected="" value="">
                         Select Vehicle
                       </option>
                       <option value="500">Van-05 (500 kg)</option>
@@ -421,8 +408,9 @@
                     </label>
                     <select
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all appearance-none cursor-pointer"
+                      id="driver"
                     >
-                      <option value="" disabled="" selected="">
+                      <option disabled="" selected="" value="">
                         Select Driver
                       </option>
                       <option>Alex</option>
@@ -431,17 +419,16 @@
                     </select>
                   </div>
                 </div>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="space-y-1.5">
                     <label class="text-xs font-medium text-neutral-400">
                       Cargo Weight (kg)
                     </label>
                     <input
-                      type="number"
+                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
                       id="cargo-weight"
                       placeholder="e.g. 420"
-                      class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
+                      type="number"
                     />
                   </div>
                   <div class="space-y-1.5">
@@ -449,20 +436,21 @@
                       Planned Distance (km)
                     </label>
                     <input
-                      type="number"
-                      placeholder="e.g. 150"
                       class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all"
+                      id="planned_distance"
+                      placeholder="e.g. 150"
+                      type="number"
                     />
                   </div>
                 </div>
-
                 <div class="space-y-1.5">
                   <label class="text-xs font-medium text-neutral-400">
                     Expected Delivery Date
                   </label>
                   <input
-                    type="date"
                     class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all [color-scheme:dark]"
+                    id="dispatch_date"
+                    type="date"
                   />
                 </div>
                 <div class="space-y-1.5">
@@ -470,51 +458,49 @@
                     Special Instructions
                   </label>
                   <textarea
-                    rows="2"
-                    placeholder="Any specific requirements..."
                     class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-white/20 transition-all resize-none"
+                    placeholder="Any specific requirements..."
+                    rows="2"
                   ></textarea>
                 </div>
-
                 <div
-                  id="validation-card"
                   class="bg-[#0B0B0D] rounded-xl border border-white/[0.06] p-4 flex flex-col gap-3 transition-colors duration-300"
+                  id="validation-card"
                 >
                   <div class="flex justify-between items-center text-sm">
                     <span class="text-neutral-400">Vehicle Capacity</span>
-                    <span id="val-cap" class="text-white font-medium">-</span>
+                    <span class="text-white font-medium" id="val-cap">-</span>
                   </div>
                   <div class="flex justify-between items-center text-sm">
                     <span class="text-neutral-400">Cargo Weight</span>
-                    <span id="val-weight" class="text-white font-medium">
+                    <span class="text-white font-medium" id="val-weight">
                       -
                     </span>
                   </div>
                   <div class="h-px w-full bg-white/[0.06]"></div>
                   <div class="flex justify-between items-center text-sm">
-                    <span id="val-rem-label" class="text-neutral-400">
+                    <span class="text-neutral-400" id="val-rem-label">
                       Remaining
                     </span>
-                    <span id="val-rem" class="text-white font-medium">-</span>
+                    <span class="text-white font-medium" id="val-rem">-</span>
                   </div>
                   <div
-                    id="val-status-container"
                     class="mt-1 flex items-center gap-2 text-sm font-medium text-neutral-500"
+                    id="val-status-container"
                   >
                     <iconify-icon
-                      id="val-icon"
                       icon="solar:info-circle-linear"
+                      id="val-icon"
                       width="18"
                     ></iconify-icon>
                     <span id="val-status">Awaiting Input</span>
                   </div>
                 </div>
-
                 <div class="flex items-center gap-3 pt-2">
                   <button
-                    id="btn-dispatch"
-                    disabled=""
                     class="flex-1 px-4 py-2 bg-[#F59E0B] hover:bg-[#F59E0B]/90 text-[#111113] disabled:opacity-50 disabled:hover:bg-[#F59E0B] rounded-xl text-sm font-medium transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(245,158,11,0.2)] disabled:shadow-none"
+                    disabled=""
+                    id="btn-dispatch"
                   >
                     <iconify-icon
                       icon="solar:routing-2-linear"
@@ -529,14 +515,13 @@
                   </button>
                 </div>
               </div>
-
               <div
                 class="bg-[#3B82F6]/10 border border-[#3B82F6]/20 rounded-xl p-4 flex gap-3 animate-fade-in delay-200"
               >
                 <iconify-icon
+                  class="text-[#3B82F6] flex-shrink-0 mt-0.5"
                   icon="solar:info-circle-linear"
                   width="20"
-                  class="text-[#3B82F6] flex-shrink-0 mt-0.5"
                 ></iconify-icon>
                 <div>
                   <p class="text-sm font-medium text-[#3B82F6] mb-1">
@@ -552,7 +537,6 @@
                   </p>
                 </div>
               </div>
-
               <div
                 class="bg-[#17181C] border border-white/[0.06] rounded-xl p-6 mt-auto animate-fade-in delay-300"
               >
@@ -608,7 +592,6 @@
                 </div>
               </div>
             </div>
-
             <!-- RIGHT PANEL -->
             <div class="w-full lg:w-1/2 flex flex-col gap-6">
               <div class="flex items-center justify-between h-[38px]">
@@ -618,7 +601,6 @@
                   Live Dispatch Board
                 </h2>
               </div>
-
               <div class="space-y-4">
                 <!-- Card 1: Dispatched -->
                 <div
@@ -658,12 +640,12 @@
                       </button>
                       <button
                         class="p-1.5 text-neutral-400 hover:text-[#22C55E] hover:bg-[#22C55E]/10 rounded-lg transition-colors"
-                        title="Complete Trip"
                         onclick="
                           document
                             .getElementById('complete-modal')
                             .classList.remove('hidden')
                         "
+                        title="Complete Trip"
                       >
                         <iconify-icon
                           icon="solar:check-circle-linear"
@@ -681,7 +663,6 @@
                       </button>
                     </div>
                   </div>
-
                   <div class="flex items-center gap-4 mb-5">
                     <div
                       class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
@@ -698,8 +679,8 @@
                           </span>
                         </div>
                         <iconify-icon
-                          icon="solar:arrow-right-linear"
                           class="text-neutral-500"
+                          icon="solar:arrow-right-linear"
                         ></iconify-icon>
                         <div class="flex flex-col text-right">
                           <span
@@ -714,7 +695,6 @@
                       </div>
                     </div>
                   </div>
-
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                       <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
@@ -722,8 +702,8 @@
                         class="text-sm text-white font-medium flex items-center gap-1.5"
                       >
                         <iconify-icon
-                          icon="solar:bus-linear"
                           class="text-neutral-400"
+                          icon="solar:bus-linear"
                         ></iconify-icon>
                         Van-05
                       </p>
@@ -734,8 +714,8 @@
                         class="text-sm text-white font-medium flex items-center gap-1.5"
                       >
                         <iconify-icon
-                          icon="solar:user-id-linear"
                           class="text-neutral-400"
+                          icon="solar:user-id-linear"
                         ></iconify-icon>
                         Alex
                       </p>
@@ -750,7 +730,6 @@
                     </div>
                   </div>
                 </div>
-
                 <!-- Card 2: Draft -->
                 <div
                   class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-5 hover:bg-white/[0.02] transition-colors group"
@@ -798,7 +777,6 @@
                       </button>
                     </div>
                   </div>
-
                   <div class="flex items-center gap-4 mb-5">
                     <div
                       class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
@@ -815,8 +793,8 @@
                           </span>
                         </div>
                         <iconify-icon
-                          icon="solar:arrow-right-linear"
                           class="text-neutral-500"
+                          icon="solar:arrow-right-linear"
                         ></iconify-icon>
                         <div class="flex flex-col text-right">
                           <span
@@ -831,7 +809,6 @@
                       </div>
                     </div>
                   </div>
-
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                       <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
@@ -839,8 +816,8 @@
                         class="text-sm text-white font-medium flex items-center gap-1.5"
                       >
                         <iconify-icon
-                          icon="solar:bus-linear"
                           class="text-neutral-400"
+                          icon="solar:bus-linear"
                         ></iconify-icon>
                         Truck-04
                       </p>
@@ -851,8 +828,8 @@
                         class="text-sm text-white font-medium flex items-center gap-1.5"
                       >
                         <iconify-icon
-                          icon="solar:user-id-linear"
                           class="text-neutral-400"
+                          icon="solar:user-id-linear"
                         ></iconify-icon>
                         Suresh
                       </p>
@@ -865,7 +842,6 @@
                     </div>
                   </div>
                 </div>
-
                 <!-- Card 3: Cancelled -->
                 <div
                   class="bg-[#17181C] rounded-2xl border border-white/[0.06] p-5 hover:bg-white/[0.02] transition-colors group opacity-60 hover:opacity-100"
@@ -895,7 +871,6 @@
                       </button>
                     </div>
                   </div>
-
                   <div class="flex items-center gap-4 mb-5">
                     <div
                       class="flex-1 bg-[#0B0B0D] rounded-xl p-3 border border-white/[0.06]"
@@ -912,8 +887,8 @@
                           </span>
                         </div>
                         <iconify-icon
-                          icon="solar:arrow-right-linear"
                           class="text-neutral-500"
+                          icon="solar:arrow-right-linear"
                         ></iconify-icon>
                         <div class="flex flex-col text-right">
                           <span
@@ -928,7 +903,6 @@
                       </div>
                     </div>
                   </div>
-
                   <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div>
                       <p class="text-xs text-neutral-500 mb-1">Vehicle</p>
@@ -959,7 +933,6 @@
         </div>
       </main>
     </div>
-
     <!-- JavaScript -->
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -988,11 +961,10 @@
         setInterval(updateTime, 1000);
       });
     </script>
-
     <!-- Modal: Complete Trip -->
     <div
-      id="complete-modal"
       class="fixed inset-0 z-50 hidden bg-[#0B0B0D]/80 backdrop-blur-sm flex items-center justify-center p-4"
+      id="complete-modal"
     >
       <div
         class="bg-[#17181C] border border-white/[0.06] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden animate-fade-in"
@@ -1004,10 +976,10 @@
             Complete Trip TR001
           </h3>
           <button
+            class="text-neutral-400 hover:text-white transition-colors"
             onclick="
               document.getElementById('complete-modal').classList.add('hidden')
             "
-            class="text-neutral-400 hover:text-white transition-colors"
           >
             <iconify-icon
               icon="solar:close-circle-linear"
@@ -1021,9 +993,9 @@
               Final Odometer (km)
             </label>
             <input
-              type="number"
-              placeholder="e.g. 143000"
               class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all"
+              placeholder="e.g. 143000"
+              type="number"
             />
           </div>
           <div class="space-y-1.5">
@@ -1031,9 +1003,9 @@
               Fuel Consumed (Litres)
             </label>
             <input
-              type="number"
-              placeholder="e.g. 85"
               class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all"
+              placeholder="e.g. 85"
+              type="number"
             />
           </div>
           <div class="space-y-1.5">
@@ -1041,26 +1013,26 @@
               Trip Notes
             </label>
             <textarea
-              rows="2"
-              placeholder="Any issues during trip?"
               class="w-full bg-[#0B0B0D] border border-white/[0.06] rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-white/20 transition-all resize-none"
+              placeholder="Any issues during trip?"
+              rows="2"
             ></textarea>
           </div>
         </div>
         <div class="p-5 border-t border-white/[0.06] flex items-center gap-3">
           <button
+            class="flex-1 px-4 py-2 bg-transparent border border-white/[0.1] hover:bg-white/5 text-white rounded-xl text-sm font-medium transition-all"
             onclick="
               document.getElementById('complete-modal').classList.add('hidden')
             "
-            class="flex-1 px-4 py-2 bg-transparent border border-white/[0.1] hover:bg-white/5 text-white rounded-xl text-sm font-medium transition-all"
           >
             Cancel
           </button>
           <button
+            class="flex-1 px-4 py-2 bg-[#22C55E] hover:bg-[#22C55E]/90 text-[#111113] rounded-xl text-sm font-medium transition-all shadow-[0_0_15px_rgba(34,197,94,0.2)]"
             onclick="
               document.getElementById('complete-modal').classList.add('hidden')
             "
-            class="flex-1 px-4 py-2 bg-[#22C55E] hover:bg-[#22C55E]/90 text-[#111113] rounded-xl text-sm font-medium transition-all shadow-[0_0_15px_rgba(34,197,94,0.2)]"
           >
             Complete Trip
           </button>
@@ -1148,5 +1120,7 @@
         if (cargoInput) cargoInput.addEventListener("input", validate);
       });
     </script>
+    <script src="/js/auth-guard.js"></script>
+    <script src="/js/create-trip.js"></script>
   </body>
 </html>
